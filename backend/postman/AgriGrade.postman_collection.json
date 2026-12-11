@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "AgriGrade API Collection",
+    "description": "Postman-compatible API collection for AgriGrade Smart Crop Quality & Pricing Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Farmer/Buyer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Farmer\",\n  \"email\": \"testfarmer@example.com\",\n  \"phone\": \"+91 9876543210\",\n  \"address\": \"Nashik, Maharashtra\",\n  \"role\": \"farmer\",\n  \"password\": \"Test@123\",\n  \"confirmPassword\": \"Test@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@agrigrade.com\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        { "name": "Get Current User", "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" } },
+        { "name": "Logout", "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" } }
+      ]
+    },
+    {
+      "name": "Crops & Quality & Pricing",
+      "item": [
+        { "name": "Get My Crops (Farmer)", "request": { "method": "GET", "url": "{{baseUrl}}/crops/farmer/my-crops" } },
+        { "name": "Get Pending Inspections (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/quality/pending" } },
+        {
+          "name": "Inspect Crop (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/quality/inspect/:cropId",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"freshnessScore\": 9,\n  \"appearanceScore\": 8,\n  \"sizeScore\": 9,\n  \"damageScore\": 9,\n  \"cleanlinessScore\": 8,\n  \"decision\": \"approved\",\n  \"comments\": \"Good quality harvest\",\n  \"approvedPrice\": 195,\n  \"publishImmediately\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Set Approved Price (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/pricing/:cropId",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approvedPrice\": 200,\n  \"comments\": \"Updated market rate\",\n  \"publish\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marketplace, Cart & Orders",
+      "item": [
+        { "name": "Browse Marketplace", "request": { "method": "GET", "url": "{{baseUrl}}/marketplace?sort=newest" } },
+        { "name": "Get Cart (Buyer)", "request": { "method": "GET", "url": "{{baseUrl}}/cart" } },
+        {
+          "name": "Add to Cart (Buyer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/cart",
+            "body": { "mode": "raw", "raw": "{\n  \"cropId\": \"<CROP_ID>\",\n  \"quantityKg\": 10\n}" }
+          }
+        },
+        {
+          "name": "Place Order (Buyer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentMethod\": \"COD\",\n  \"deliveryAddress\": {\n    \"recipientName\": \"Ananya Sharma\",\n    \"phone\": \"+91 9833333333\",\n    \"street\": \"Plot 42, MIDC\",\n    \"city\": \"Mumbai\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"400053\"\n  }\n}"
+            }
+          }
+        },
+        { "name": "Get Orders", "request": { "method": "GET", "url": "{{baseUrl}}/orders" } },
+        { "name": "Admin Dashboard Reports", "request": { "method": "GET", "url": "{{baseUrl}}/reports/dashboard" } }
+      ]
+    }
+  ]
+}
